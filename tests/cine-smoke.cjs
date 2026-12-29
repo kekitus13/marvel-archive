@@ -1,0 +1,85 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const http='http://127.0.0.1:8766';
+const expect=async (condition,message)=>{assert.ok(await condition,message);console.log('OK: '+message);};
+const width=async page=>page.evaluate(()=>({w:innerWidth,sw:document.documentElement.scrollWidth}));
+async function noOverflow(page,label){const d=await width(page);assert.ok(d.sw<=d.w+1,label+' ancho '+d.sw+' / '+d.w);console.log('OK: '+label+' sin desbordamiento');}
+async function run(){
+ fs.mkdirSync('qa',{recursive:true});
+ const vm=require('node:vm');const ctx={window:{}};vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync('catalogo.js','utf8'),ctx);
+ const arr=ctx.window.MARVEL_CATALOG;
+ assert.equal(arr.length,287);
+ assert.equal(arr.reduce((n,x)=>n+Object.keys(x.links||{}).length,0),403);
+ assert.equal(arr.filter(x=>x.poster).length,278);
+ for(const x of arr)if(x.poster)assert.ok(fs.existsSync(x.poster),x.poster);
+ console.log('OK: catálogo intacto, 403 relaciones, 278 carteles');
+ const browser=await chromium.launch();
+ try {
+  const page=await browser.newPage({viewport:{width:1440,height:950}});
+  const errors=[];const failures=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)failures.push(r.url()+' '+r.status());});
+  await page.goto(http+'/cine.html');await page.locator('.cinematic-hero').waitFor();
+  await expect(page.locator('.cinematic-hero h1').innerText().then(x=>x.includes('X-Men: Apocalipsis')),'portada destaca siguiente título');
+  await expect(page.locator('.feature-poster img').count().then(x=>x===3),'tres carteles destacados');
+  await page.locator('.feature-poster img').first().evaluate(img=>img.decode());
+  await noOverflow(page,'Inicio escritorio');await page.screenshot({path:'qa/inicio-escritorio.png'});
+  await page.locator('#bottomnav [data-nav=catalogo]').click();
+  await expect(page.locator('#resultCount').innerText().then(x=>x==='287 títulos'),'catálogo completo');
+  await expect(page.locator('#catalogResults .poster-card').count().then(x=>x===30),'vista de carteles paginada');
+  await expect(page.locator('#catalogResults img').first().evaluate(img=>img.decode().then(()=>img.naturalWidth>0)),'carteles reales cargan');
+  await page.screenshot({path:'qa/catalogo-escritorio.png'});
+  await page.locator('[data-layout=list]').click();
+  await expect(page.locator('#catalogResults .item-card').count().then(x=>x===30),'vista de lista funciona');
+  await page.locator('[data-layout=posters]').click();
+  await page.locator('[data-kind=route]').click();
+  await expect(page.locator('#resultCount').innerText().then(x=>x==='221 títulos'),'filtro de ruta de 221 pasos');
+  await page.locator('#clearFilters').click();
+  await page.locator('#searchInput').fill('WandaVision');
+  await expect(page.locator('#catalogResults .poster-card').count().then(x=>x>=1),'búsqueda por título');
+  await page.getByRole('button',{name:/Bruja Escarlata y Visión \(WandaVision\)/}).first().click();
+  await page.locator('.dialog h2').waitFor();
+  await expect(page.locator('.dialog h2').innerText().then(x=>x.includes('WandaVision')),'ficha audiovisual');
+  await page.locator('[data-setstatus=seen]').click();
+  await page.locator('#personalNotes').fill('Prueba temporal de notas');
+  await page.locator('[data-favorite]').click();
+  await expect(page.locator('#personalNotes').inputValue().then(x=>x==='Prueba temporal de notas'),'notas se conservan al cambiar favoritos');
+  await page.locator('.rating-control input').focus();await page.locator('.rating-control input').press('End');await page.locator('.rating-control input').press('ArrowLeft');
+  await expect(page.locator('#ratingValue').innerText().then(x=>x==='9,5'),'valoración funciona');
+  await page.locator('.connections summary').click();
+  await expect(page.locator('.linked').count().then(x=>x===3),'tres relaciones en la ficha');
+  await page.screenshot({path:'qa/ficha-escritorio.png'});
+  await page.getByRole('button',{name:'Cerrar',exact:true}).click();
+  await page.locator('#profileSelect').selectOption('hermano');
+  await page.getByRole('button',{name:/Bruja Escarlata y Visión \(WandaVision\)/}).first().click();
+  await expect(page.locator('#personalNotes').inputValue().then(x=>x===''),'segundo perfil independiente');
+  await page.getByRole('button',{name:'Cerrar',exact:true}).click();
+  await page.locator('#profileSelect').selectOption('yo');
+  await page.getByRole('button',{name:/Bruja Escarlata y Visión \(WandaVision\)/}).first().click();
+  await expect(page.locator('#personalNotes').inputValue().then(x=>x==='Prueba temporal de notas'),'primer perfil mantiene datos');
+  await page.locator('.connections summary').click();await page.locator('.linked').filter({hasText:'Los Vengadores: Desunidos'}).click();
+  await page.waitForURL(/comic=0/);await page.locator('dialog[open]').waitFor();
+  await expect(page.locator('dialog').innerText().then(x=>x.includes('Desunidos')),'enlace a cómics abre ficha correcta');
+  await page.goto(http+'/cine.html');await page.locator('#bottomnav [data-nav=multiverso]').click();
+  await expect(page.locator('.full-universes .universe-card').count().then(x=>x===17),'17 universos disponibles');
+  await page.screenshot({path:'qa/universos-escritorio.png'});await page.locator('.full-universes [data-uni="X-Men · Fox"]').click();
+  await expect(page.locator('#universeFilter').inputValue().then(x=>x==='X-Men · Fox'),'universo abre catálogo filtrado');
+  await expect(page.locator('#resultCount').innerText().then(x=>x==='13 títulos'),'filtro de universo correcto');
+  await page.goto(http+'/cine.html');await page.locator('#bottomnav [data-nav=milista]').click();
+  await expect(page.locator('.poster-grid .poster-card').count().then(x=>x===1),'mi lista muestra título marcado');
+  await expect(page.locator('.poster-grid .cover-state').innerText().then(x=>x.includes('Vista')),'estado persistente tras recargar');
+  assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);console.log('OK: sin errores de ejecución ni recursos fallidos');
+  for(const [w,h] of [[834,746],[390,844],[320,700]]){
+   const m=await browser.newPage({viewport:{width:w,height:h},isMobile:w<600,deviceScaleFactor:1,hasTouch:true});
+   const errs=[];m.on('pageerror',e=>errs.push(String(e)));
+   await m.goto(http+'/cine.html');await m.locator('.cinematic-hero').waitFor();await noOverflow(m,'Inicio '+w);
+   await expect(m.locator('#bottomnav').isVisible(),'navegación visible '+w);await m.screenshot({path:'qa/inicio-'+w+'.png'});
+   await m.locator('#bottomnav [data-nav=catalogo]').click();await noOverflow(m,'Catálogo '+w);await m.screenshot({path:'qa/catalogo-'+w+'.png'});
+   await m.locator('#catalogResults .poster-card').first().click();await noOverflow(m,'Ficha '+w);await expect(m.locator('.dialog').isVisible(),'ficha visible '+w);await m.screenshot({path:'qa/ficha-'+w+'.png'});
+   await m.getByRole('button',{name:'Cerrar',exact:true}).click();await m.locator('#bottomnav [data-nav=multiverso]').click();await noOverflow(m,'Universos '+w);
+   assert.deepEqual(errs,[]);await m.close();
+  }
+  console.log('ALL CHECKS PASSED');
+ }finally{await browser.close();}
+}
+run().catch(e=>{console.error(e);process.exit(1);});
