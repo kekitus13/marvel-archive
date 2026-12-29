@@ -1,0 +1,22 @@
+name: Marvel Archive v7 checks
+on:
+  push:
+    branches: [archive-v7-qa]
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in *.js; do node --check "$f"; done
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install chromium
+      - run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 &
+          node tests/v7.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v7-qa
+          path: qa/
