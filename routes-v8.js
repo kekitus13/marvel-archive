@@ -139,6 +139,6 @@ function bindPress(root,mark){
  root.addEventListener('click',e=>{if(Date.now()<blockedUntil&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();return}const button=e.target.closest('[data-ma-quick]');if(button){e.preventDefault();e.stopImmediatePropagation();mark(button.dataset.maQuick)}},true);
  window.addEventListener('blur',clear);document.addEventListener('visibilitychange',clear);document.addEventListener('scroll',()=>{if(start?.touch)clear()},{passive:true,capture:true});
 }
-function position(kind,route,item){if(!route)return '';const i=route.items.findIndex(x=>String(x.id)===String(item.id));return `<div class="ma-route-ficha"><div><small>Ruta activa · ${E(route.name)}</small><strong>${i>=0?'Paso '+(i+1)+' de '+route.items.length:'Fuera de este recorrido'}</strong></div><a class="ma-route-ficha-link" href="${kind==='film'?'./cine.html?view=rutas':'./?view=rutas'}">Ver ruta ›</a></div>`}
+function position(kind,route,item){if(!route)return '';const i=route.items.findIndex(x=>String(x.id)===String(item.id));return `<div class="ma-route-ficha"><div><small>Ruta activa · ${E(route.name)}</small><strong>${i>=0?'Paso '+(i+1)+' de '+route.items.length:'Fuera de este recorrido'}</strong></div><a class="ma-route-ficha-link" href="${kind==='film'?'./cine.html?view=rutas':'./comics.html?view=rutas'}">Ver ruta ›</a></div>`}
 window.MA8={definitions,current,choose,selection,count,shortcut,routePage,wrap,quickMarkup,feedback,bindPress,position,mainShortcut};
 })();

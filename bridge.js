@@ -15,6 +15,6 @@ function bookContext(b){
  return '<div class="context">'+MA.gate('<p>'+esc(r.summary)+'</p>','Mostrar sinopsis',{kind:'synopsis',seen:b.state==='Leído'})+'<small>'+(b.photo||b.img&&b.img!==initial.find(x=>x.id===b.id)?.img?'Portada personalizada':'Portada de referencia · Edición USA')+'</small>'+MA.gate(connections('Ver películas y series',links),'Mostrar vínculos audiovisuales',{seen:b.state==='Leído'})+'</div>'
 }
 function screenContext(f,safe,seen=false){
- let links=Object.entries(f.links||{}).map(([id,l])=>{let b=initial.find(x=>x.id==id)||references[id];return [l,'./?comic='+id,references[id].cover,safe(b.title),safe(b.year)]})
+ let links=Object.entries(f.links||{}).map(([id,l])=>{let b=initial.find(x=>x.id==id)||references[id];return [l,'./comics.html?comic='+id,references[id].cover,safe(b.title),safe(b.year)]})
  return '<div class="context"><div class="sheet">'+mini(f.poster)+'<div>'+(f.initial==='upcoming'?'<p class="credits">Ficha provisional · Fecha y materiales por confirmar</p>':f.pos===70?'<p class="credits">Ilustración de Jack Kirby de 1970 · Imagen de referencia</p>':'') +MA.gate('<p>'+safe(f.description)+'</p>'+(f.cast?'<p class="credits"><b>Reparto y voces</b><br>'+safe(f.cast==='—'?'Por verificar':f.cast)+'</p>':''),'Mostrar sinopsis y reparto',{kind:'synopsis',seen})+'</div></div>'+MA.gate(connections('Ver cómics relacionados',links),'Mostrar conexiones con cómics',{seen})+'</div>'
 }

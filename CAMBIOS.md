@@ -1,3 +1,11 @@
+# Versión 10.0.0 · 29/12/2026
+
+- Inicio unificado, navegación inferior y rutas simplificadas; todas las rutas existentes siguen accesibles.
+- Disponibilidad de streaming en España: consulta manual con fuente y fecha; filtro por plataformas propias.
+- Curiosidades específicas y contrastadas, sin contenido genérico repetido.
+- Nuevo icono original, PWA instalable en Android y iOS, actualización dentro de Ajustes.
+- Se conservan el catálogo, las relaciones y claves de almacenamiento existentes.
+
 # 9.0.0 · Tu camino Marvel
 
 - Objetivos por perfil: cine, series y cómics; tres niveles, progreso y continuación.
