@@ -51,3 +51,5 @@
 .ma9-itinerary{margin-top:12px}.ma9-panel .ma9-fact+.ma9-fact{margin-top:15px}
 @media(max-width:600px){.ma9-tier{grid-template-columns:1fr;gap:6px}.ma9-tier>a{min-height:0;gap:2px}.ma9-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ma9-search{grid-template-columns:1fr}.ma9-menu-grid{gap:7px}.ma9-menu-grid>a{padding:10px}.ma9-goal-card>.ma9-primary{width:100%}.ma9-row-main strong{font-size:13px}.ma9-shortcuts>a{flex:1 1 110px}.ma9-home{margin-top:10px}}
 @media(max-width:350px){.ma9-map-grid,.ma9-menu-grid,.ma9-guide-form{grid-template-columns:1fr}.ma9-row{gap:5px}.ma9-row-main{gap:7px}.ma9-row img{width:35px;height:53px;flex-basis:35px}}
+
+.ma9-deadline{display:grid;gap:6px;color:var(--ma9-muted);font-size:12px;margin:12px 0;max-width:230px}.ma9-deadline input{font-size:16px;min-height:44px;background:var(--ma9-surface);border:1px solid var(--ma9-line);color:var(--ma9-text);border-radius:8px;padding:8px;color-scheme:dark;min-width:0;width:100%}
