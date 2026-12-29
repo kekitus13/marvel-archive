@@ -1,5 +1,11 @@
 # Marvel Archive — historial de versiones
 
+## 8.1.0 · 29/12/2026
+- Marvel de principio a fin: ruta principal de películas y series, con universos conectados y etapas.
+- Selección de imprescindibles y recorrido completista de todo el catálogo. Las rutas por fase, estreno, cronología y universo siguen disponibles.
+- Acceso directo desde Inicio, Catálogo y Rutas; cada etapa muestra el progreso y el siguiente título pendiente.
+- Se mantiene la ruta activa si el usuario ya escogió una, los avances por perfil y el archivo original.
+
 ## 8.0.0 · 29/12/2026
 - Marcado rápido de películas y temporadas vistas y cómics leídos: pulsación de 1,5 segundos o botón con ✓; deshacer durante unos segundos. No altera la propiedad de un cómic.
 - Rutas de cine directamente en Inicio, Catálogo y la navegación principal: estrenos, cronología narrativa orientativa, fases, sagas, universos y ruta de 221 pasos.
