@@ -1,3 +1,11 @@
+# Versión 11.0.0 · 29/12/2026
+
+- Cabecera y navegación unificadas; pestañas de cada sección sin superposición.
+- Catálogos de cine y cómics con la misma jerarquía visual, buscador, filtros, estados legibles y tarjetas adaptables.
+- Curiosidades recuperadas en catálogos, rutas y menús. Nuevos datos específicos con fuentes y buscador de curiosidades por tipo.
+- Mejoras de accesibilidad: objetivos táctiles, contraste, foco en fichas y navegación por teclado.
+- Se conserva el catálogo, las relaciones, usuarios, datos locales y el mecanismo de actualización en Ajustes.
+
 # Versión 10.0.0 · 29/12/2026
 
 - Inicio unificado, navegación inferior y rutas simplificadas; todas las rutas existentes siguen accesibles.
