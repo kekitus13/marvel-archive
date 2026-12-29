@@ -2,7 +2,7 @@
 'use strict';
 const KEYS={cine:'marvel-archivo-personal-v2',comics:'marvel-archive-v1',lists:'marvel-archive-lists-v1',prefs:'marvel-archive-prefs-v1'};
 const PROFILE='marvel-archivo-perfil-v2';
-const LIST_FORMAT=1, VERSION='8.1.0';
+const LIST_FORMAT=1, VERSION='9.0.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));window.dispatchEvent(new CustomEvent('ma-storage',{detail:key}));return true}catch{alert('No se pudo guardar. Conservamos los datos anteriores; exporta una copia.');return false}}
@@ -48,3 +48,4 @@ function backup(){try{downloadFile(JSON.stringify({format:'marvel-archive-comple
 async function restore(file){if(!file)return false;if(file.size>20_000_000)throw Error('Copia demasiado grande.');const obj=JSON.parse(await file.text());if(obj.format!=='marvel-archive-completa'||obj.version!==1||!validState(obj.data))throw Error('No es una copia completa válida.');if(!confirm('¿Restaurar todos los datos de esta copia? Se reemplazarán las marcas, listas y colección locales. Te recomendamos guardar antes una copia actual.'))return false;if(!backup())return false;applySnapshot(obj.data);return true}
 window.MA={KEYS,PROFILE,VERSION,esc,read,write,cine,profile,setProfile,progress,status,books,allFilms,prefs,setPrefs,spoiler,gate,lists,myLists,createList,editList,removeList,addToList,listControl,episodeEligible,episodeTotal,episodeSeen,episodeHtml,updateEpisode,statusWithEpisodes,snapshot,validState,applySnapshot,downloadFile,backup,restore};
 })();
+

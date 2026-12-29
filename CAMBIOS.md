@@ -1,3 +1,10 @@
+# 9.0.0 · Tu camino Marvel
+
+- Objetivos por perfil: cine, series y cómics; tres niveles, progreso y continuación.
+- Inicio orientado a nuevos usuarios, búsqueda global, mapa de universos, rutas de personajes y eventos.
+- Curiosidades sin spoilers: datos editoriales documentados y datos del catálogo identificados.
+- Mantiene las marcas, colección, copias, sincronización opcional y actualizaciones anteriores.
+
 # Marvel Archive — historial de versiones
 
 ## 8.1.0 · 29/12/2026
@@ -25,3 +32,4 @@
 
 ## 6.0 · 29/12/2026
 - Rediseño de cine: carteles, estanterías, catálogo con vista rejilla/lista, fichas y progreso.
+
