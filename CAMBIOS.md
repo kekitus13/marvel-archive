@@ -1,5 +1,12 @@
 # Marvel Archive — historial de versiones
 
+## 8.0.0 · 29/12/2026
+- Marcado rápido de películas y temporadas vistas y cómics leídos: pulsación de 1,5 segundos o botón con ✓; deshacer durante unos segundos. No altera la propiedad de un cómic.
+- Rutas de cine directamente en Inicio, Catálogo y la navegación principal: estrenos, cronología narrativa orientativa, fases, sagas, universos y ruta de 221 pasos.
+- Rutas de cómics en Biblioteca y Rutas: publicación, primeras lecturas, etapas de personajes, eventos, universos alternativos y colecciones.
+- Próximo título de cada ruta, progreso, filtro de pendientes y elección persistente por perfil de cine.
+- Conserva las claves de datos y el catálogo original, copias, protección de spoilers y actualización voluntaria.
+
 ## 7.0.0 · 29/12/2026
 - Nueva sección Explorar: fases, sagas, universos y rutas; 43 personajes; calendario editorial y estadísticas.
 - Listas personales o compartidas, ordenables y mixtas (cine y cómics).

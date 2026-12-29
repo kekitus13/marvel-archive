@@ -1,7 +1,7 @@
 (function pwa(){
 'use strict';
 let remote=null,ready=false,waiting=false,busy=false,requested=false,message='Comprobando modo sin conexión…';
-const strip=document.createElement('div');strip.className='ma-update-strip';strip.innerHTML='<div class="ma-update-line"><span class="ma-version">v7.0.0</span><span data-ma-update-status role="status">Comprobando…</span></div><button type="button" data-ma-check-update>↻ Actualizaciones</button>';
+const strip=document.createElement('div');strip.className='ma-update-strip';strip.innerHTML='<div class="ma-update-line"><span class="ma-version">v8.0.0</span><span data-ma-update-status role="status">Comprobando…</span></div><button type="button" data-ma-check-update>↻ Actualizaciones</button>';
 const banner=document.createElement('div');banner.className='ma-update-banner';banner.hidden=true;banner.innerHTML='<span><strong>Nueva versión preparada.</strong> Se conservarán tus datos.</span><button type="button" data-ma-install-update>Actualizar ahora</button>';
 const anchor=document.querySelector('.switcher');if(anchor){anchor.after(strip);strip.after(banner)}
 function refresh(){document.querySelectorAll('[data-ma-update-status]').forEach(x=>{if(x.textContent!==message)x.textContent=message});document.querySelectorAll('[data-ma-check-update]').forEach(x=>{x.disabled=busy||!navigator.onLine;x.textContent=x===strip.querySelector('button')?'↻ Actualizaciones':busy?'Buscando…':'Buscar actualizaciones'});document.querySelectorAll('[data-ma-install-update]').forEach(x=>{x.hidden=!waiting;x.disabled=requested});banner.hidden=!waiting}
