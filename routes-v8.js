@@ -72,14 +72,22 @@ function feedback(message,undo){
 function bindPress(root,mark){
  let start=null,blockedUntil=0,pressed=false,timer;
  const clear=()=>{clearTimeout(timer);if(start){start.el.classList.remove('ma-holding');start=null}};
- root.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||e.target.closest('[data-ma-quick]'))return;const el=e.target.closest('[data-ma-hold]');if(!el||el.dataset.maHold==='')return;clear();pressed=false;start={id:el.dataset.maHold,el,x:e.clientX,y:e.clientY,pid:e.pointerId};el.classList.add('ma-holding');timer=setTimeout(()=>{if(!start||!start.el.isConnected)return clear();const id=start.id;clear();pressed=true;blockedUntil=Date.now()+900;mark(id)},HOLD)},true);
- document.addEventListener('pointermove',e=>{if(start&&e.pointerId===start.pid&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>11)clear()},{passive:true,capture:true});
- document.addEventListener('pointerup',()=>{clear();if(pressed){blockedUntil=Date.now()+500;pressed=false}},true);
- document.addEventListener('pointercancel',()=>{clear();pressed=false},true);
+ const begin=(el,x,y,id,touch)=>{clear();pressed=false;if(!el||el.dataset.maHold==='')return;start={id:el.dataset.maHold,el,x,y,pid:id,touch};el.classList.add('ma-holding');timer=setTimeout(()=>{if(!start||!start.el.isConnected)return clear();const item=start.id;clear();pressed=true;blockedUntil=Date.now()+900;mark(item)},HOLD)};
+ const moved=(x,y)=>{if(start&&Math.hypot(x-start.x,y-start.y)>11)clear()};
+ const finish=()=>{clear();if(pressed){blockedUntil=Date.now()+500;pressed=false}};
+ root.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!e.isPrimary||e.button!==0||e.target.closest('[data-ma-quick]'))return;begin(e.target.closest('[data-ma-hold]'),e.clientX,e.clientY,e.pointerId,false)},true);
+ document.addEventListener('pointermove',e=>{if(start&&!start.touch&&e.pointerId===start.pid)moved(e.clientX,e.clientY)},{passive:true,capture:true});
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')finish()},true);
+ document.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch'){clear();pressed=false}},true);
+ root.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('[data-ma-quick]')){clear();return}const t=e.changedTouches[0];begin(e.target.closest('[data-ma-hold]'),t.clientX,t.clientY,t.identifier,true)},{passive:true,capture:true});
+ document.addEventListener('touchmove',e=>{if(start?.touch){const t=Array.from(e.touches).find(x=>x.identifier===start.pid);if(e.touches.length!==1||!t)clear();else moved(t.clientX,t.clientY)}},{passive:true,capture:true});
+ document.addEventListener('touchend',e=>{if(!e.touches.length)finish()},{passive:true,capture:true});
+ document.addEventListener('touchcancel',()=>{clear();pressed=false},{passive:true,capture:true});
  root.addEventListener('contextmenu',e=>{if(e.target.closest('[data-ma-hold]'))e.preventDefault()},true);
  root.addEventListener('dragstart',e=>{if(e.target.closest('[data-ma-hold]')){clear();e.preventDefault()}},true);
  root.addEventListener('click',e=>{if(Date.now()<blockedUntil&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();return}const button=e.target.closest('[data-ma-quick]');if(button){e.preventDefault();e.stopImmediatePropagation();mark(button.dataset.maQuick)}},true);
- window.addEventListener('blur',clear);document.addEventListener('visibilitychange',clear);
+ window.addEventListener('blur',clear);document.addEventListener('visibilitychange',clear);document.addEventListener('scroll',()=>{if(start?.touch)clear()},{passive:true,capture:true});
 }
-window.MA8={definitions,current,choose,selection,count,shortcut,routePage,wrap,quickMarkup,feedback,bindPress};
+function position(kind,route,item){if(!route)return '';const i=route.items.findIndex(x=>String(x.id)===String(item.id));return `<div class="ma-route-ficha"><div><small>Ruta activa · ${E(route.name)}</small><strong>${i>=0?'Paso '+(i+1)+' de '+route.items.length:'Fuera de este recorrido'}</strong></div><a class="ma-route-ficha-link" href="${kind==='film'?'./cine.html?view=rutas':'./?view=rutas'}">Ver ruta ›</a></div>`}
+window.MA8={definitions,current,choose,selection,count,shortcut,routePage,wrap,quickMarkup,feedback,bindPress,position};
 })();
