@@ -1,0 +1,232 @@
+/* Marvel Archive · editorial design system, release 12 */
+@font-face{font-family:"MA Plex";src:url("./fonts/plex-sans.ttf") format("truetype");font-style:normal;font-weight:100 700;font-display:swap}
+@font-face{font-family:"MA Barlow";src:url("./fonts/barlow-bold.ttf") format("truetype");font-style:normal;font-weight:700 900;font-display:swap}
+:root{
+ --paper:#efe9de;--ink:#19191b;--red-ink:#a21f35;--signal:#e96275;--warm-bg:#141416;--plate:#1d1d1f;--lift:#272729;--rule:#3c3939;--cream:#f2ede4;--sub:#bbb6b0;
+ --heading:"MA Barlow","Arial Narrow","Roboto Condensed",sans-serif;--body:"MA Plex","Avenir Next","Segoe UI",sans-serif;
+ --ma11-bg:var(--warm-bg);--ma11-surface:var(--plate);--ma11-raised:var(--lift);--ma11-line:var(--rule);--ma11-muted:var(--sub);--ma11-text:var(--cream);--ma11-accent:var(--signal);--ma11-red:var(--red-ink);--ma11-good:#a4d5b9;--ma11-radius:2px;
+ --ma10-bg:var(--warm-bg);--ma10-panel:var(--plate);--ma10-line:var(--rule);--ma10-accent:var(--signal);--ma10-muted:var(--sub);
+ --ma9-bg:var(--plate);--ma9-surface:var(--lift);--ma9-line:var(--rule);--ma9-accent:var(--signal);--ma9-muted:var(--sub);--ma9-text:var(--cream);
+ --bg:var(--warm-bg);--surface:var(--plate);--surface2:var(--lift);--surface3:#303031;--panel:var(--plate);--line:var(--rule);--border:var(--rule);--text:var(--cream);--muted:var(--sub);--gray:var(--sub);--dim:#a49d96;--blue:#e88e9c;--blue2:#ba4659;--red:#ef818e;--gold:#e4c188;--green:#a4d5b9;--nav:#171719;
+}
+html,body.ma11-app{font-family:var(--body)!important}
+body.ma11-app{background:var(--warm-bg)!important;color:var(--cream)!important;font-size:15px;line-height:1.55}
+.ma11-app button,.ma11-app input,.ma11-app textarea,.ma11-app select,.ma11-app summary{font-family:var(--body)!important}
+.ma11-app h1,.ma11-app h2,.ma11-app h3,.ma11-app .section-title{font-family:var(--heading)!important;font-weight:700!important;letter-spacing:0!important;line-height:1.08!important}
+.ma11-app h1{font-size:clamp(38px,5.2vw,64px)!important}
+.ma11-app h2{font-size:clamp(25px,3vw,34px)!important}
+.ma11-app h3,.ma11-app .section-title{font-size:23px!important}
+.ma11-app h1,.ma11-app h2,.ma11-app h3,.ma11-app .section-title{color:var(--cream)}
+.ma11-app a{color:#e993a0}
+.ma11-app a:hover{color:#f3b4be}
+.ma11-app button:focus-visible,.ma11-app a:focus-visible,.ma11-app input:focus-visible,.ma11-app select:focus-visible,.ma11-app textarea:focus-visible,.ma11-app summary:focus-visible{outline:2px solid #f08091!important;outline-offset:3px!important}
+
+/* Masthead like a small independent publication. */
+.ma11-app .ma11-header{background:var(--paper)!important;border-bottom:3px solid var(--red-ink)!important;color:var(--ink);backdrop-filter:none!important}
+.ma11-head-inner{min-height:65px}
+.ma11-app .ma10-brand{color:var(--ink)!important;gap:10px!important;font-family:var(--heading)!important;font-weight:700!important;font-size:clamp(24px,3.8vw,31px)!important;line-height:.95;text-transform:uppercase;letter-spacing:.015em!important}
+.ma11-app .ma10-brand strong{color:var(--red-ink)!important;font-weight:700!important}
+.ma11-app .ma10-brand img{border-radius:0!important;width:39px!important;height:39px!important}
+.ma11-app .ma10-brand span{line-height:.96;overflow:visible}
+.ma11-app .ma11-icon-link{color:var(--ink)!important;border-radius:0!important}
+.ma11-app .ma11-icon-link:hover{background:#dcd4c8!important}
+.ma11-app .ma11-profile{border:1px solid #b5ada4!important;border-radius:2px!important;color:var(--ink)!important;background:transparent!important;color-scheme:light;font-size:13px!important;font-weight:600!important}
+.ma11-app .ma11-profile option{color:var(--ink);background:var(--paper)}
+.ma11-app .ma11-header :focus-visible{outline-color:var(--red-ink)!important}
+
+/* Underlined section tabs, rather than a second boxed menu. */
+.ma11-app #bottomnav.ma11-sections,.ma11-app #comicNav.ma11-sections{background:none!important;border:0!important;border-bottom:1px solid #494542!important;border-radius:0!important;padding:0!important;gap:0!important;margin-top:8px!important}
+.ma11-app #bottomnav.ma11-sections button,.ma11-app #comicNav.ma11-sections button{background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;font-weight:500!important;color:#c0bbb4!important;font-size:14px!important;padding:13px 3px 11px!important;min-height:44px!important}
+.ma11-app #bottomnav.ma11-sections button[aria-current=page],.ma11-app #comicNav.ma11-sections button[aria-current=page]{color:var(--cream)!important;border-bottom-color:var(--signal)!important;font-weight:700!important;background:none!important;box-shadow:none!important}
+.ma11-app nav.ma10-bottom{background:#181819!important;border:0!important;border-top:1px solid #504b49!important;box-shadow:none!important;border-radius:0!important;gap:0!important;backdrop-filter:none!important}
+.ma11-app nav.ma10-bottom a{border-radius:0!important;border-top:2px solid transparent!important;box-shadow:none!important;font-weight:500!important;color:#bbb6af!important;gap:4px!important}
+.ma11-app nav.ma10-bottom a[aria-current=page]{color:var(--cream)!important;border-top-color:var(--signal)!important;background:transparent!important;box-shadow:none!important;font-weight:700!important}
+.ma11-app nav.ma10-bottom a[aria-current=page] svg{color:var(--signal)!important}
+.ma11-app nav.ma10-bottom a:hover{background:#262526!important}
+@media(min-width:850px){.ma11-app nav.ma10-bottom{left:0!important;right:0!important;transform:none!important;width:100%!important;padding-left:max(calc((100vw - 760px)/2),12px)!important;padding-right:max(calc((100vw - 760px)/2),12px)!important}}
+
+/* Wide editorial covers: straight lines, strong typography, real poster art. */
+.ma11-hero{min-height:236px;background:#1a191b!important;border:0!important;border-top:1px solid #47403d!important;border-bottom:1px solid #47403d!important;border-radius:0!important;box-shadow:none!important;padding:24px 24px 23px 0!important;align-items:flex-end;isolation:isolate}
+.ma11-hero:before{content:"";position:absolute;left:0;top:24px;height:53px;width:4px;background:var(--signal);z-index:2}
+.ma11-hero-film{background:#19191b!important}
+.ma11-hero-comic{background:#241c1c!important}
+.ma11-hero-copy{padding-left:20px;max-width:57%;z-index:1}
+.ma11-app .ma11-hero h1{font-family:var(--heading)!important;font-weight:700!important;text-transform:uppercase;font-size:clamp(51px,6.6vw,82px)!important;letter-spacing:.005em!important;line-height:.86!important;color:var(--cream)!important;margin:0!important;overflow-wrap:normal}
+.ma11-hero p{color:#ded7cd!important;font-size:14px!important;font-weight:400;margin-top:10px!important}
+.ma11-hero-art:not(.ma11-comic-art){left:49%;right:0;gap:0;transform:none;background:#171617;align-items:stretch}
+.ma11-hero-art:not(.ma11-comic-art) img{height:100%;width:33.333%;object-fit:cover;object-position:center 37%;filter:brightness(.76) saturate(.72);border-radius:0!important;box-shadow:none!important;transform:none!important}
+.ma11-hero-art:not(.ma11-comic-art) img+img{border-left:2px solid #1b1b1c}
+.ma11-hero-art:not(.ma11-comic-art):after{inset:0;background:linear-gradient(90deg,#19191b 0%,#19191baa 10%,transparent 33%);opacity:.9}
+.ma11-comic-art{left:43%;background:linear-gradient(90deg,#241c1c 0%,#241c1ca6 14%,transparent 45%),url('./city.jpg') center 53%/cover}
+.ma11-metrics{gap:25px;margin-top:22px}
+.ma11-metrics>div{border-left:1px solid #655b54;padding-left:9px;gap:0}
+.ma11-metrics strong{font-family:var(--heading);font-size:33px!important;letter-spacing:0!important;color:var(--cream);line-height:1}
+.ma11-metrics span{font-size:12px!important;font-weight:500;color:#d7cfc5}
+.ma11-app .ma11-add{border:1px solid var(--paper)!important;background:var(--paper)!important;color:var(--ink)!important;border-radius:2px!important;backdrop-filter:none!important;font-weight:650!important;z-index:3}
+.ma11-app .ma11-add:hover{background:#dcd3c4!important}
+
+/* Paper clipping instead of another dark card. */
+.ma11-app .ma11-daily{background:var(--paper)!important;border:0!important;border-top:3px solid var(--red-ink)!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)!important;margin:15px 0!important;padding:15px 17px!important}
+.ma11-app .ma11-daily .ma9-fact{background:none!important;border:0!important;color:var(--ink)!important;border-radius:0!important;gap:13px!important}
+.ma11-app .ma11-daily .ma9-kicker{background:none!important;color:var(--red-ink)!important;font-family:var(--heading)!important;text-transform:uppercase!important;letter-spacing:.065em!important;font-size:18px!important;line-height:1!important;padding:0 12px 0 0!important;border-right:1px solid #b7aca0;border-radius:0!important;max-width:100%;font-weight:700!important}
+.ma11-app .ma11-daily .ma11-fact-title{color:var(--ink)!important;font-family:var(--body)!important;font-size:15px!important;font-weight:700!important}
+.ma11-app .ma11-daily p{color:#383330!important;font-size:14px!important;line-height:1.45!important}
+.ma11-app .ma11-daily .ma11-fact-source{color:#6b302f!important;font-size:11px!important}
+.ma11-app .ma11-daily .ma9-fact-actions button,.ma11-app .ma11-daily .ma9-fact-actions a{border-radius:1px!important;font-size:12px!important;min-height:38px!important}
+.ma11-app .ma11-daily .ma9-fact-actions button{background:transparent!important;color:var(--ink)!important;border:1px solid #aaa096!important}
+.ma11-app .ma11-daily .ma9-fact-actions button:hover{background:#ddd5c8!important}
+.ma11-app .ma11-daily .ma9-fact-actions a{color:var(--red-ink)!important;font-weight:700!important}
+.ma11-app .ma11-daily :focus-visible{outline-color:var(--red-ink)!important}
+
+/* Browse controls as a compact tool strip: fewer outlined shapes. */
+.ma11-catalog-panel{background:transparent!important;border:0!important;border-radius:0!important;margin:15px 0 8px!important;padding:0 0 11px!important;border-bottom:1px solid var(--rule)!important}
+.ma11-search,.ma11-view-toggle,.ma11-filter-btn,.ma11-filter-selects select{background:#222224!important;border:1px solid #494544!important;border-radius:2px!important;box-shadow:none!important;color:var(--cream)!important}
+.ma11-search input{color:var(--cream)!important}
+.ma11-search input::placeholder{color:#a7a29c}
+.ma11-search:focus-within{outline-color:var(--signal)!important}
+.ma11-view-toggle{padding:0!important;gap:0!important}
+.ma11-view-toggle button{border:0!important;border-radius:0!important}
+.ma11-view-toggle button+button{border-left:1px solid #494544!important}
+.ma11-view-toggle button[aria-pressed=true],.ma11-view-toggle button.selected,.ma11-view-toggle button.on{background:#3a3333!important;color:var(--cream)!important;border-bottom:2px solid var(--signal)!important}
+.ma11-filter-btn.active{background:#3b2729!important;border-color:var(--signal)!important}
+.ma11-filter-chips{gap:3px 7px!important}
+.ma11-filter-chips button{border-radius:0!important;border:0!important;border-bottom:2px solid transparent!important;background:none!important;color:#b8b2ac!important;min-height:39px!important;padding:7px 8px!important;font-weight:500!important}
+.ma11-filter-chips button[aria-pressed=true],.ma11-filter-chips button.active,.ma11-filter-chips button.on{border-bottom-color:var(--signal)!important;background:none!important;color:var(--cream)!important;font-weight:700!important}
+.ma11-filter-chips em{color:#c1b6ab!important}
+.ma11-advanced summary{color:#d8cfc7!important}
+.ma11-results-bar{margin-top:11px!important;margin-bottom:12px!important}
+.ma11-results-bar strong{font-family:var(--heading);font-size:22px!important;font-weight:700;letter-spacing:.025em}
+.ma11-results-bar small{color:#b4aca4}
+.ma11-text-action{color:#f09aa6!important}
+
+/* Artwork is the collection, not a series of dashboard cards. */
+.ma11-app .poster-card .cover,.ma11-app .card .art,.ma11-app .poster,.ma11-app .hub-thumb,.ma11-app .ma9-row img,.ma11-app .ma9-select-result img,.ma11-app .ma10-resume img{border-radius:1px!important;border-color:#49433e!important;box-shadow:none!important}
+.ma11-app .poster-card .cover:after,.ma11-app .card .art:after{background:none!important}
+.ma11-app .poster-name,.ma11-app .card .caption{color:var(--cream)!important;font-weight:600!important;letter-spacing:0!important}
+.ma11-app .poster-meta,.ma11-app .ma11-card-meta{color:#bbb3a9!important}
+.ma11-app .ma11-card-status,.ma11-app .small-badge,.ma11-app .pill,.ma11-app .hub-chip,.ma11-app .hub-tag,.ma11-app .cover-state,.ma11-app .ma10-provider{border-radius:1px!important;box-shadow:none!important;border-color:#4f4944!important;background:#222223!important;color:#d1c9be!important}
+.ma11-app .ma11-card-status{border:0!important;border-left:2px solid #99918a!important;padding:2px 6px!important}
+.ma11-app .ma11-card-status.is-done{border-left-color:#8ebca0!important;color:#a8d1b4!important;background:#223128!important}
+.ma11-app .ma11-card-status.is-current{border-left-color:#dfb46f!important;color:#f4d296!important;background:#342b20!important}
+.ma11-app .ma11-corner-tag{border-radius:1px!important;background:#171719ee!important}
+.ma11-app .ma-quick-shell>.ma-quick-action,.ma11-app .ma-quick-shell>.ma-quick-marked{border-radius:2px!important;background:#151515e8!important;border:1px solid #e6ddd1b0!important;color:var(--cream)!important;box-shadow:none!important}
+.ma11-app .ma-quick-shell>.ma-quick-action:hover,.ma11-app .ma-quick-shell>.ma-quick-action:focus-visible{background:#28553d!important;border-color:#b1d5bc!important}
+.ma11-app .ma-quick-shell>.ma-quick-marked{color:#cce9d3!important;background:#2c5941!important;border-color:#b2d1bd!important}
+
+/* Companion sections, routes, preferences, detailed entries. */
+.ma11-app .ma10-heading,.ma11-app .ma9-heading,.ma11-app .hub-heading,.ma11-app .page-head{border-bottom:1px solid var(--rule);padding:3px 0 17px!important;margin:4px 0 24px!important}
+.ma11-app .ma10-heading h1,.ma11-app .ma9-heading h1,.ma11-app .hub-heading h1,.ma11-app .page-head h1{font-family:var(--heading)!important;text-transform:uppercase;font-size:clamp(39px,5.8vw,65px)!important;line-height:.96!important;letter-spacing:.005em!important;color:var(--cream)!important}
+.ma11-app .ma10-heading p,.ma11-app .ma9-heading p,.ma11-app .hub-heading p,.ma11-app .page-head p{color:#bfb6ad!important}
+.ma11-app .ma10-section h2,.ma11-app .ma11-home-group h2{font-size:29px!important;text-transform:uppercase;letter-spacing:.02em!important;margin:0 0 10px!important}
+.ma11-app .ma10-section,.ma11-app .ma11-home-group{margin:28px 0!important}
+.ma11-app .ma10-tile,.ma11-app .ma10-resume,.ma11-app .ma10-choice,.ma11-app .hub-panel,.ma11-app .ma9-panel,.ma11-app .ma9-map,.ma11-app .ma10-route-current,.ma11-app .ma10-other,.ma11-app .ma10-stage,.ma11-app .ma10-next,.ma11-app .ma-route-summary,.ma11-app .ma-route-detail,.ma11-app .ma-route-choice,.ma11-app .ma-route-shortcuts,.ma11-app .hub-group,.ma11-app .hub-metric,.ma11-app .hub-char-card,.ma11-app .hub-char-hero,.ma11-app .hub-event,.ma11-app .hub-option,.ma11-app .panel,.ma11-app .box,.ma11-app .stat,.ma11-app .continuity-panel,.ma11-app .branch,.ma11-app .node,.ma11-app .empty,.ma11-app .diary-promo,.ma11-app .universe-card,.ma11-app .item-card,.ma11-app .entry,.ma11-app .ma9-tier>a,.ma11-app .ma9-menu-grid>a,.ma11-app .ma9-map-node{border-radius:2px!important;border-color:var(--rule)!important;background:var(--plate)!important;box-shadow:none!important}
+.ma11-app .ma10-tile,.ma11-app .ma10-choice,.ma11-app .ma10-resume{border-width:0 0 1px!important;background:transparent!important;padding:13px 7px!important}
+.ma11-app .ma10-tile strong,.ma11-app .ma10-choice strong,.ma11-app .ma10-resume strong{font-weight:650!important;color:var(--cream)!important;line-height:1.27}
+.ma11-app .ma10-tile small,.ma11-app .ma10-choice small,.ma11-app .ma10-resume small,.ma11-app .ma10-resume span{color:#bdb4aa!important}
+.ma11-app .ma10-tile>svg{color:var(--signal)}
+.ma11-app .ma10-tile:hover,.ma11-app .ma10-choice:hover,.ma11-app .ma10-resume:hover{background:#232224!important}
+.ma11-app .ma10-choice.on,.ma11-app .ma-route-choice.on{border-left:3px solid var(--signal)!important;border-color:var(--signal)!important;background:#302324!important;padding-left:12px!important}
+.ma11-app .ma10-route-current{border-top:3px solid var(--signal)!important}
+.ma11-app .ma10-route-current>small,.ma11-app .ma9-kicker{font-family:var(--body);font-weight:650;letter-spacing:.08em;color:#efa0a9}
+.ma11-app .ma10-next{border-left:3px solid var(--signal)!important;background:#262324!important}
+.ma11-app .ma10-other,.ma11-app .ma10-stage{background:#1b1b1c!important}
+.ma11-app .ma10-progress progress,.ma11-app progress{accent-color:var(--signal)}
+.ma11-app .ma-route-toggle,.ma11-app .hub-segs{border-radius:0!important;background:transparent!important;border:0!important}
+.ma11-app .ma-route-toggle button,.ma11-app .hub-segs button,.ma11-app .chip,.ma11-app .tabs button,.ma11-app .ma11-trivia-tabs a{border-radius:2px!important;box-shadow:none!important;background:#222224!important;border:1px solid #4a4541!important;color:#d2c9c0!important}
+.ma11-app .ma-route-toggle button[aria-pressed=true],.ma11-app .hub-segs button.on,.ma11-app .chip.active,.ma11-app .chip.selected,.ma11-app .chip[aria-pressed=true],.ma11-app .ma11-trivia-tabs a[aria-current=page]{background:#352426!important;border-color:var(--signal)!important;color:var(--cream)!important}
+.ma11-app .ma11-filter-chips button{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important}
+.ma11-app .ma11-filter-chips button[aria-pressed=true],.ma11-app .ma11-filter-chips button.active,.ma11-app .ma11-filter-chips button.on{background:transparent!important;border-bottom:2px solid var(--signal)!important;color:var(--cream)!important}
+.ma11-app .ma9-primary,.ma11-app .hub-primary,.ma11-app .btn.primary,.ma11-app button.primary,.ma11-app .ma-route-primary{background:var(--red-ink)!important;border:1px solid #b94251!important;border-radius:2px!important;color:#fff!important;box-shadow:none!important;font-weight:650!important}
+.ma11-app .ma9-primary:hover,.ma11-app .hub-primary:hover,.ma11-app .btn.primary:hover,.ma11-app button.primary:hover{background:#b12c41!important}
+.ma11-app .ma9-link,.ma11-app .hub-secondary,.ma11-app .btn,.ma11-app .secondary,.ma11-app .ma-route-secondary,.ma11-app .hub-danger,.ma11-app .icon-btn,.ma11-app .hub-reorder button,.ma11-app .ma-quick-feedback button{border-radius:2px!important;box-shadow:none!important}
+.ma11-app input:not([type=checkbox],[type=radio],[type=range],[type=file]),.ma11-app select,.ma11-app textarea{border-radius:2px!important}
+.ma11-app .ma9-search input,.ma11-app .ma9-guide-form select,.ma11-app .field,.ma11-app .ma-route-select select,.ma11-app .ma-stage-select select{background:#222224!important;border-color:#4d4843!important;box-shadow:none!important;color:var(--cream)!important}
+.ma11-app .ma9-fact:not(.ma11-daily .ma9-fact),.ma11-app .ma10-watch,.ma11-app .ma9-detail,.ma11-app .detail-grid>div{border-radius:2px!important;background:var(--plate)!important;border-color:var(--rule)!important;box-shadow:none!important}
+.ma11-app .ma9-fact:not(.ma11-daily .ma9-fact){border-left:3px solid var(--signal)!important}
+.ma11-app .ma9-fact .ma9-kicker:not(.ma11-daily .ma9-kicker){font-family:var(--heading)!important;font-size:19px!important;letter-spacing:.05em!important}
+.ma11-app .dialog,.ma11-app dialog{background:#1c1c1e!important;color:var(--cream)!important;border:1px solid #665b55!important;border-top:3px solid var(--signal)!important;border-radius:2px!important;box-shadow:0 12px 60px #000a!important}
+.ma11-app .dialog .sheet>img,.ma11-app .hub-char-image img{border-radius:1px!important}
+.ma11-app .dialog h2,.ma11-app dialog h3{font-size:clamp(31px,5.6vw,45px)!important;line-height:1.02!important}
+.ma11-app .overlay{backdrop-filter:none!important;background:#000b!important}
+.ma11-app .ma11-trivia-card{border-top:2px solid var(--signal)!important}
+.ma11-app .ma11-trivia-card h2{font-family:var(--heading)!important}
+.ma11-app .ma-quick-feedback,.ma11-app #toast,.ma11-app .toast{border-radius:2px!important}
+.ma11-app .shelf .spine{border-radius:1px!important}
+.ma11-app .shelf .spine:after{background:none!important}
+.ma11-app .ma10-back{color:#eb94a1!important}
+
+@media(max-width:850px){
+.ma11-hero{min-height:198px}
+.ma11-hero-copy{max-width:67%}
+.ma11-app .ma11-hero h1{font-size:clamp(47px,7vw,68px)!important}
+.ma11-hero-art:not(.ma11-comic-art){left:50%}
+.ma11-comic-art{left:42%}
+.ma11-metrics{gap:19px}
+}
+@media(max-width:600px){
+.ma11-head-inner{min-height:57px;gap:5px}
+.ma11-app .ma10-brand{font-size:23px!important;gap:6px!important;letter-spacing:0!important}
+.ma11-app .ma10-brand img{width:32px!important;height:32px!important}
+.ma11-app .ma10-brand span{font-size:inherit!important}
+.ma11-app .ma11-profile{min-width:68px;max-width:94px!important;font-size:12px!important;padding:5px!important}
+.ma11-app .ma11-icon-link{width:35px;flex-basis:35px}
+.ma11-app #bottomnav.ma11-sections button,.ma11-app #comicNav.ma11-sections button{font-size:13px!important;padding:10px 3px!important}
+.ma11-hero{min-height:160px;padding:14px 0 15px!important;align-items:flex-start}
+.ma11-hero:before{top:17px;height:34px;width:3px}
+.ma11-hero-copy{padding-left:11px;max-width:100%}
+.ma11-app .ma11-hero h1{font-size:46px!important;white-space:normal;padding-right:48px;line-height:.9!important}
+.ma11-hero p{font-size:13px!important;margin-top:7px!important;padding-right:42px}
+.ma11-hero-art:not(.ma11-comic-art){left:48%;opacity:.85}
+.ma11-hero-art:not(.ma11-comic-art) img{width:50%;height:100%;filter:brightness(.68) saturate(.72)}
+.ma11-hero-art:not(.ma11-comic-art):after{background:linear-gradient(90deg,#19191b 0%,#19191bbf 25%,#19191b0a 85%)}
+.ma11-comic-art{left:38%;background-position:66% 53%}
+.ma11-app .ma11-add{top:12px;right:10px;width:41px;height:41px;min-height:41px}
+.ma11-metrics{gap:14px;margin-top:18px}
+.ma11-metrics>div{padding-left:6px;max-width:32%}
+.ma11-metrics strong{font-size:27px!important}
+.ma11-metrics span{font-size:11px!important;line-height:1.15}
+.ma11-app .ma11-daily{padding:10px 12px!important;margin:12px 0!important}
+.ma11-app .ma11-daily .ma9-fact{gap:3px!important}
+.ma11-app .ma11-daily .ma9-kicker{font-size:17px!important;border:0!important;padding:0!important}
+.ma11-app .ma11-daily .ma11-fact-title{font-size:14px!important}
+.ma11-app .ma11-daily p{font-size:13px!important}
+.ma11-app .ma11-daily .ma9-fact-actions button,.ma11-app .ma11-daily .ma9-fact-actions a{padding:6px 8px!important;min-height:36px!important;white-space:nowrap}
+.ma11-app .ma11-daily .ma9-fact-actions{gap:4px!important}
+.ma11-app .ma10-heading h1,.ma11-app .ma9-heading h1,.ma11-app .hub-heading h1,.ma11-app .page-head h1{font-size:43px!important}
+.ma11-app .ma10-heading,.ma11-app .ma9-heading,.ma11-app .hub-heading,.ma11-app .page-head{margin:4px 0 17px!important;padding-bottom:12px!important}
+.ma11-app .ma10-section h2,.ma11-app .ma11-home-group h2{font-size:26px!important}
+.ma11-app .ma10-section,.ma11-app .ma11-home-group{margin:19px 0!important}
+.ma11-app .ma10-tile,.ma11-app .ma10-choice,.ma11-app .ma10-resume{padding:10px 5px!important}
+.ma11-app .ma10-choice.on{padding-left:10px!important}
+.ma11-app .ma10-tiles{gap:0!important}
+.ma11-app .ma11-filter-chips button{padding:6px!important;min-height:36px!important;font-size:12px!important}
+.ma11-app .ma11-results-bar strong{font-size:20px!important}
+.ma11-app .poster-name,.ma11-app .card .caption{font-size:13px!important}
+.ma11-app .ma10-route-current h2{font-size:28px!important}
+}
+@media(max-width:380px){
+.ma11-app .ma10-brand{font-size:19px!important;gap:4px!important}
+.ma11-app .ma10-brand img{width:29px!important;height:29px!important}
+.ma11-app .ma11-icon-link{width:32px;flex-basis:32px}
+.ma11-app .ma11-profile{max-width:78px!important;min-width:64px}
+.ma11-app .ma11-hero h1{font-size:40px!important}
+.ma11-metrics{gap:9px}
+.ma11-metrics span{font-size:10px!important}
+.ma11-app nav.ma10-bottom a{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.ma11-app *,.ma11-app *::before,.ma11-app *::after{transition:none!important;animation-duration:0s!important}}
+
+/* Final contrast and density adjustments from responsive preview. */
+.ma11-app .ma11-daily .ma9-fact-actions a{background:transparent!important;border:1px solid #aa978e!important;color:#8e1e32!important}
+.ma11-app .ma11-daily .ma9-fact-actions a:hover{background:#e2d4c7!important;text-decoration:underline!important}
+.ma11-comic-art{background:linear-gradient(90deg,#241c1c 0%,#241c1ca6 14%,transparent 45%),linear-gradient(0deg,#241c1ce0 0%,#241c1c18 54%,transparent 70%),url('./city.jpg') center 53%/cover}
+.ma11-app .ma11-hero .ma11-metrics span,.ma11-app .ma11-hero .ma11-metrics strong{text-shadow:0 1px 3px #201715}
+@media(min-width:850px){
+.ma11-app .ma10-section:has(>.ma10-resume){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;max-width:none!important}
+.ma11-app .ma10-section:has(>.ma10-resume)>h2{grid-column:1/-1;margin-bottom:0!important}
+.ma11-app .ma10-section:has(>.ma10-resume)>.ma10-resume{margin:0!important;min-height:110px}
+.ma11-app .ma11-daily .ma9-fact-actions{flex-direction:row;align-self:center;gap:7px!important}
+}
+@media(max-width:600px){
+.ma11-comic-art{left:31%;background:linear-gradient(90deg,#241c1c 0%,#241c1ca0 19%,transparent 50%),linear-gradient(0deg,#21191af5 0%,#21191ab5 28%,transparent 65%),url('./city.jpg') 66% 53%/cover}
+}

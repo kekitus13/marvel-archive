@@ -1,3 +1,10 @@
+# Versión 12.0.0 · 30/12/2026
+
+- Nueva identidad editorial: tipografías Barlow Condensed e IBM Plex Sans incluidas localmente, paleta de tinta, marfil y carmesí, composición de archivo gráfico.
+- Monograma original renovado e iconos de instalación iOS y Android.
+- Cabeceras de Cine y Cómics, menús, portadas, filtros, rutas, fichas, curiosidades y ajustes con un lenguaje visual coherente, sin modificar sus funciones.
+- Se conserva el catálogo, las relaciones, las claves de guardado y la actualización manual en Ajustes. Fuentes disponibles sin conexión.
+
 # Versión 11.0.0 · 29/12/2026
 
 - Cabecera y navegación unificadas; pestañas de cada sección sin superposición.

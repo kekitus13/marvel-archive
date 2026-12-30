@@ -2,7 +2,7 @@
 'use strict';
 const KEYS={cine:'marvel-archivo-personal-v2',comics:'marvel-archive-v1',lists:'marvel-archive-lists-v1',prefs:'marvel-archive-prefs-v1'};
 const PROFILE='marvel-archivo-perfil-v2';
-const LIST_FORMAT=1, VERSION='11.0.0';
+const LIST_FORMAT=1, VERSION='12.0.0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));window.dispatchEvent(new CustomEvent('ma-storage',{detail:key}));return true}catch{alert('No se pudo guardar. Conservamos los datos anteriores; exporta una copia.');return false}}
