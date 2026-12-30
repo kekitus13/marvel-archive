@@ -1,3 +1,11 @@
+# Versión 13.0.0 · 30/12/2026
+
+- Marca y desmarca vistos y leídos desde el tic o una pulsación larga; deshacer restaura el progreso previo.
+- Fichas y tarjetas con duraciones de referencia y episodios, totales y tiempo restante cuando están documentados.
+- Explorar → ¿Qué ver?: recomendaciones según tiempo, formato, universo, personaje, plataforma y progreso.
+- Curiosidades sobre los personajes relacionadas con las películas, series y cómics, sin spoilers narrativos.
+- Se mantienen los datos guardados, el diseño editorial, el icono y las actualizaciones en Ajustes.
+
 # Versión 12.0.0 · 30/12/2026
 
 - Nueva identidad editorial: tipografías Barlow Condensed e IBM Plex Sans incluidas localmente, paleta de tinta, marfil y carmesí, composición de archivo gráfico.

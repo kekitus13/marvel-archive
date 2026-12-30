@@ -1,0 +1,56 @@
+
+/* Marvel Archive · release 13: duración, recomendaciones y marcado reversible */
+.ma11-app .ma-quick-shell>.ma-quick-marked {pointer-events:auto!important;cursor:pointer}
+.ma11-app .ma-quick-shell>.ma-quick-marked:hover {border-color:var(--cream)!important}
+.ma11-app .ma-quick-shell>.ma-quick-marked:focus-visible,.ma11-app .ma-quick-shell>.ma-quick-action:focus-visible {outline:3px solid var(--signal);outline-offset:2px}
+.ma13-card-runtime {display:block;color:var(--sub);font-size:12px;line-height:1.35;text-align:left;overflow-wrap:anywhere;padding-top:1px}
+.ma13-card-runtime:empty {display:none}
+.ma13-runtime {margin:14px 0;padding:16px;border:1px solid var(--rule);border-left:3px solid var(--signal);background:var(--plate)}
+.ma13-runtime h3,.ma13-filters h2 {margin:0 0 12px;font-family:var(--heading);font-size:20px;letter-spacing:.025em}
+.ma13-runtime-main {font-size:22px;color:var(--cream)}
+.ma13-duration-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ma13-duration-grid div {display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--rule)}
+.ma13-duration-grid small,.ma13-source {color:var(--sub);font-size:12px;line-height:1.5}
+.ma13-duration-grid strong {color:var(--cream);font-size:15px;overflow-wrap:anywhere}
+.ma13-source {margin:12px 0 0}
+.ma13-source a {color:var(--signal);text-decoration:underline;text-underline-offset:2px}
+.ma13-ep-list,.ma13-related-facts {margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.ma13-ep-list summary,.ma13-related-facts summary,.ma13-advanced summary {cursor:pointer;min-height:44px;display:list-item;padding:9px 0;font-weight:600;color:var(--cream)}
+.ma13-ep-list ol {margin:4px 0 0;padding:0;list-style:none;max-height:300px;overflow:auto}
+.ma13-ep-list li {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:13px;color:var(--sub)}
+.ma13-ep-list li strong {color:var(--cream)}
+.ma13-related-facts > .ma9-fact {margin-top:10px}
+.ma13-filters {border-top:3px solid var(--red-ink)!important}
+.ma13-time-options {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 20px}
+.ma13-time-options button {min-height:46px;padding:8px 5px!important;border:1px solid var(--rule)!important;border-radius:2px!important;background:var(--lift)!important;color:var(--cream)!important;font-size:13px;font-weight:600;white-space:normal;line-height:1.15}
+.ma13-time-options button.on {background:var(--paper)!important;border-color:var(--paper)!important;color:var(--ink)!important}
+.ma13-primary-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.ma13-field {display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--sub);font-size:13px}
+.ma13-field select {width:100%;min-width:0;min-height:44px;padding:8px;color:var(--cream);background:var(--lift);border:1px solid var(--rule);border-radius:2px;font:inherit}
+.ma13-advanced {border-top:1px solid var(--rule);margin-top:17px}
+.ma13-check {display:flex;align-items:center;gap:10px;min-height:44px;color:var(--cream);font-size:13px;cursor:pointer}
+.ma13-check input {height:19px;width:19px;flex-shrink:0;accent-color:var(--red-ink)}
+.ma13-filter-actions {display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:15px}
+.ma13-filter-actions button {min-height:44px}
+.ma13-results-heading {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:26px 0 12px}
+.ma13-results-heading h2,.ma13-more-heading {font-family:var(--heading);font-size:27px;margin:0;color:var(--cream);text-transform:uppercase}
+.ma13-results-heading span {color:var(--sub);font-size:13px}
+.ma13-rec-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ma13-rec {min-width:0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;background:var(--plate);padding:12px;border:1px solid var(--rule);border-radius:2px;align-items:start}
+.ma13-rec-cover {display:block;aspect-ratio:2/3;background:#302d2d;overflow:hidden;text-decoration:none;color:var(--cream)}
+.ma13-rec-cover img {width:100%;height:100%;display:block;object-fit:cover}
+.ma13-rec-cover span {font-size:12px;padding:8px;display:block;overflow-wrap:anywhere}
+.ma13-rec-text {min-width:0;overflow-wrap:anywhere}
+.ma13-rec-reason {font-size:11px;color:var(--signal);line-height:1.3;margin-bottom:4px;font-weight:600}
+.ma13-rec h3 {margin:0;font:700 19px/1.15 var(--heading);color:var(--cream)}
+.ma13-rec h3 a {color:inherit;text-decoration:none}
+.ma13-rec-meta,.ma13-rec-provider {color:var(--sub);font-size:12px;margin:6px 0;line-height:1.4}
+.ma13-rec-time {font-size:14px;color:var(--cream);display:block;line-height:1.4}
+.ma13-rec .hub-link {display:inline-flex;align-items:center;min-height:36px;margin-top:4px;text-align:left;padding:0}
+.ma13-picked {border:1px solid var(--signal);border-left:4px solid var(--signal);margin-bottom:20px}
+.ma13-more-heading {font-size:21px;margin:22px 0 10px}
+.ma13-more {min-height:44px;margin:12px 0}
+.ma13-empty h3 {margin-top:0}
+#ma13-results {scroll-margin-top:100px}
+@media(max-width:730px){.ma13-rec-grid{grid-template-columns:minmax(0,1fr)}.ma13-time-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:410px){.ma13-primary-filters{grid-template-columns:1fr;gap:10px}.ma13-rec{grid-template-columns:75px minmax(0,1fr);gap:10px;padding:10px}.ma13-rec h3{font-size:18px}}
