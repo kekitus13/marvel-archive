@@ -1,0 +1,18 @@
+name: Archive 13 QA
+on:
+  push:
+    branches: [archive-v130-qa]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          for f in *.js; do node --check "$f"; done
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 > /tmp/ma130-server.log 2>&1 &
+          node .github/qa-v130.cjs
