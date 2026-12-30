@@ -1,3 +1,9 @@
+# Versión 13.0.1 · 30/12/2026
+
+- Comprobación de la versión publicada sin usar la copia de caché y estados de descarga, instalación y recarga más claros.
+- Apartado de actualizaciones propio de Marvel Archive, sin referencias a otras aplicaciones.
+- Se conservan el catálogo, las marcas, listas, colección y ajustes.
+
 # Versión 13.0.0 · 30/12/2026
 
 - Marca y desmarca vistos y leídos desde el tic o una pulsación larga; deshacer restaura el progreso previo.
