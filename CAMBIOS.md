@@ -1,3 +1,7 @@
+# Versión 14.0.1 · 31/12/2026
+
+- Mejora del contraste del selector de serie y ajuste de las cinco pestañas de Cine en una sola fila.
+
 # Versión 14.0.0 · 31/12/2026
 
 - Catálogo de 187 tomos publicados en España: 146 de Biblioteca Marvel, tomos de Los Nuevos Vengadores y Ultimate Spider-Man, y una selección de historias Must-Have. Enlaces a fichas de edición e ISBN; no se presentan referencias USA como tomos a comprar.
