@@ -50,17 +50,25 @@ function definitions(kind,items){
   MA_DATA.phase.forEach((g,i)=>put('phase-'+i,g.title,'Fases UCM','Las películas de esta fase por orden de estreno.',g.ids,'https://www.disneyplus.com/explore/articles/marvel-movies-in-order'));
   [...new Set(items.map(x=>x.universe).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).forEach(u=>put('universe:'+u,u,'Por universo','Títulos del mismo universo o familia de adaptaciones por año de estreno.',years.filter(x=>x.universe===u)));
  }else{
-  put('origins','Empieza por los clásicos','Para empezar','Primeros tomos e historias de origen para conocer a los personajes. Selección de la Edad de Plata; no equivale a leer todos los números publicados.',[7,8,9,10,11,12,20,34,36,43]);
-  put('mutant-start','Patrulla-X · primeros pasos','Para empezar','Del equipo original a la nueva generación: hitos de 1963, 1964 y 1975. Son referencias USA y no tomos consecutivos; consulta la edición física antes de comprar.',[20,84,30]);
-  put('indie','Historias para leer por separado','Para empezar','Historias de autor y arcos que se pueden abordar con menos contexto previo. No siguen un único universo narrativo.',[15,13,14,19]);
-  put('vengadores','Vengadores de Bendis · lectura','Rutas de lectura','De Desunidos a Asedio, pasando por Fuga, El Vigía, Dinastía de M y Civil War. Selección de hitos con saltos y series complementarias no incluidas.',[0,1,2,3,4,5,6]);
-  put('mutants','Patrulla-X · grandes etapas','Rutas de lectura','Recorrido por hitos mutantes, ordenado por publicación; incluye orígenes, sagas y series derivadas. No es una guía número a número.',[20,84,30,21,22,27,16,25,74,23,24,29,96,97,26,28]);
-  put('spider','Spider-Man · hitos','Rutas de lectura','Una selección histórica desde los primeros números hasta el Spider-Verse. Algunas historias retrospectivas se leen por año de publicación, no por el año de los hechos.',[10,102,101,42,81,41,83,40,103,13,82]);
-  put('events','Grandes eventos · publicación','Rutas de lectura','Eventos y cruces seleccionados, desde El Guantelete del Infinito hasta Secret Wars (2015). Conviene completar los arcos previos de cada evento.',[17,3,4,5,6,18]);
-  put('publication','Todo Marvel · año original','Órdenes y recorridos','Todo el catálogo por año de la publicación original USA. Cuando coinciden varios cómics en un año, el orden es aproximado. No es una cronología interna de la Tierra-616.',years);
-  put('personal-owned','Tu estantería · por año','Órdenes y recorridos','Solo tus cómics en propiedad, ordenados por año original. No cambia lo que tienes ni lo que deseas.',years.filter(x=>x.own));
-  put('alternate','Otros universos y futuros','Universos y variantes','Selección de historias fuera de la continuidad principal, realidades alternativas y futuros posibles; sin una cronología común.',[58,71,59,28,67,39,82]);
-  [...new Set(items.map(x=>x.series).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).forEach(u=>put('collection:'+u,u,'Por colección','Cómics de esta colección editorial por año original. Las ediciones españolas pueden reunir varios números USA.',years.filter(x=>x.series===u)));
+  const catalog=items.filter(MA14.isSpanish),bm=catalog.filter(x=>x.series==='Biblioteca Marvel').sort((a,b)=>a.collectionNo-b.collectionNo);
+  const family=(name)=>catalog.filter(x=>x.family===name).sort((a,b)=>a.volume-b.volume);
+  const ids=a=>a.map(id=>MA14.resolve(id,catalog)).filter(x=>x&&MA14.isSpanish(x));
+  put('origins','Biblioteca Marvel · desde el principio','Para empezar','Lee los tomos españoles siguiendo el orden de la colección. Puedes elegir también un personaje para continuar solo esa serie.',bm);
+  put('mutant-start','Patrulla-X · tomos en orden','Para empezar','Los tomos de Biblioteca Marvel de la Patrulla-X original, en orden consecutivo.',family('La Patrulla-X'));
+  put('fantastic-four','Los 4 Fantásticos · tomos en orden','Para empezar','Desde el primer tomo de los clásicos hasta el último de Biblioteca Marvel.',family('Los 4 Fantásticos'));
+  put('indie','Historias para leer por separado','Para empezar','Selección de tomos españoles que pueden leerse con menos contexto previo.',ids([15,13,14,19]));
+  put('ultimate-2024','Nuevo Universo Ultimate · Spider-Man','Para empezar','Comienza por Ultimate Invasion si quieres el contexto del nuevo universo y sigue los tomos publicados de Spider-Man.',ids([2023,2021,2022]));
+  const na=family('Los Nuevos Vengadores'),byVol=n=>na.find(b=>b.volume===n);
+  put('vengadores','Vengadores de Bendis · lectura','Rutas de lectura','Desunidos, los tomos consecutivos de Los Nuevos Vengadores y los principales eventos en un orden orientativo; no incluye todos los cruces.',[...ids([0]),byVol(1),byVol(2),...ids([3]),byVol(3),byVol(4),...ids([4]),byVol(5),byVol(6),byVol(7),byVol(8),...ids([5]),byVol(9),byVol(10),byVol(11),byVol(12),...ids([6]),byVol(13),byVol(14),byVol(15),byVol(16)].filter(Boolean));
+  put('mutants','Patrulla-X · grandes etapas','Rutas de lectura','Selección de ediciones españolas de los orígenes y grandes etapas mutantes. Los saltos no son una lectura completa.',[...family('La Patrulla-X'),...ids([21,22,16,27,24,26,28])]);
+  put('spider','Spider-Man · clásicos','Rutas de lectura','La colección clásica española por tomos consecutivos, seguida de una historia independiente.',[...family('El Asombroso Spiderman'),...ids([13])]);
+  put('events','Grandes eventos · publicación','Rutas de lectura','Eventos y cruces en ediciones recopilatorias españolas, por publicación original.',ids([2020,17,3,4,5,6,18]));
+  put('publication','Todo Marvel · año original','Órdenes y recorridos','Ediciones españolas ordenadas por fecha de los cómics originales, no por el año de edición española.',catalog.slice().sort(sortYear));
+  put('personal-owned','Tu estantería · por año','Órdenes y recorridos','Solo tus cómics en propiedad, con las fichas anteriores conservadas.',years.filter(x=>x.own));
+  put('alternate','Otros universos y futuros','Universos y variantes','Historias de realidades alternativas en ediciones españolas.',ids([2023,2021,2022,28]));
+  [...new Set(catalog.map(x=>x.family).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).forEach(u=>put('family:'+u,u+' · tomos en orden','Por personaje o serie','Tomos de la misma serie editorial en orden consecutivo.',family(u)));
+  [...new Set(catalog.map(x=>x.series).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).forEach(u=>put('collection:'+u,u,'Por colección','Ediciones españolas de esta colección editorial.',u==='Biblioteca Marvel'?bm:catalog.filter(x=>x.series===u).sort(MA14.sort)));
+
  }
  return out;
 }

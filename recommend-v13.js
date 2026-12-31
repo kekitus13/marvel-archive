@@ -33,7 +33,7 @@ function providers(){return [...new Set(Object.values(MA10Watch.data||{}).flatMa
 function candidates(){
  const items=all(),route=MA8.current('film',items,MA.profile()),active=route?.items.find(i=>i.initial!=='upcoming'&&!seen(i)),person=MA_DATA.characters.find(c=>c.slug===state.character);
  const ranks=new Map((route?.items||[]).map((x,i)=>[x.id,i]));
- return items.filter(x=>x.initial!=='upcoming'&&MA.status(x)!=='upcoming').flatMap(x=>{
+ return items.filter(x=>MA10Watch.availability(x)==='available'&&x.initial!=='upcoming'&&MA.status(x)!=='upcoming').flatMap(x=>{
   const st=MA.status(x),p=MA.progress(x),i=R.info(x,p,st),isSeries=i.series;
   if((!state.rewatch&&st==='seen')||(state.kind==='film'&&isSeries)||(state.kind==='series'&&!isSeries)||(state.universe!=='all'&&x.universe!==state.universe)||(person&&!person.media.includes(x.id))||!MA10Watch.matches(x,state.platform))return [];
   const pre=prerequisites(x,items);if(pre.length&&!state.allowSequels)return [];

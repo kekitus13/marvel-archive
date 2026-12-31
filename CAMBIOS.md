@@ -1,3 +1,10 @@
+# Versión 14.0.0 · 31/12/2026
+
+- Catálogo de 187 tomos publicados en España: 146 de Biblioteca Marvel, tomos de Los Nuevos Vengadores y Ultimate Spider-Man, y una selección de historias Must-Have. Enlaces a fichas de edición e ISBN; no se presentan referencias USA como tomos a comprar.
+- Rutas consecutivas por serie, filtro de colección y caminos de lectura de cada tomo. Las referencias USA anteriores y sus marcas personales se conservan; los vínculos audiovisuales apuntan a ediciones españolas identificadas.
+- Cine y series: catálogo principal con oferta española documentada y estrenos futuros; Más series y películas para títulos sin oferta encontrada o por verificar. Las rutas y marcas no se modifican. ¿Qué ver? recomienda títulos con una oferta española documentada.
+- Disponibilidad de streaming según las fuentes ya consultadas, no verificación en tiempo real. Las nuevas portadas externas requieren conexión; si no cargan, queda el diseño de la ficha.
+
 # Versión 13.0.1 · 30/12/2026
 
 - Comprobación de la versión publicada sin usar la copia de caché y estados de descarga, instalación y recarga más claros.
